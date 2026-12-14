@@ -11,6 +11,7 @@ class SharedRoutesTest extends TestCase
         $response = $this->get(route('home'));
 
         $response->assertStatus(200);
+        $response->assertSee('<html lang="id" data-mode="lite">', false);
         $response->assertSee("PETA JE'NE", false);
         $response->assertSee('Mode aktif: LITE');
         $response->assertDontSee('Slot Peta Interaktif (Leaflet)');
@@ -27,6 +28,7 @@ class SharedRoutesTest extends TestCase
 
         $normalHome = $this->get(route('home'));
         $normalHome->assertStatus(200);
+        $normalHome->assertSee('<html lang="id" data-mode="normal">', false);
         $normalHome->assertSee('Mode aktif: NORMAL');
         $normalHome->assertSee('Slot Peta Interaktif (Leaflet)');
 
@@ -72,10 +74,10 @@ class SharedRoutesTest extends TestCase
         $response->assertSee('Kirim Laporan');
     }
 
-    public function test_laporan_konfirmasi_redirects_with_status_flash(): void
+    public function test_sumur_konfirmasi_redirects_with_status_flash(): void
     {
         $response = $this->from(route('sumur.show', 1))
-            ->post(route('laporan.konfirmasi', 1));
+            ->post(route('sumur.konfirmasi', 1));
 
         $response->assertRedirect(route('sumur.show', 1));
         $response->assertSessionHas('status');

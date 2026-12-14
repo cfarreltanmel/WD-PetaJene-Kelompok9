@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-mode="{{ $appMode }}">
 
 <head>
     <meta charset="utf-8">

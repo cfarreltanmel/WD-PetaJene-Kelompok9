@@ -10,7 +10,7 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::post('/mode', ModeController::class)->name('mode.update');
 
 Route::get('/sumur/{id}', [SumurController::class, 'show'])->name('sumur.show');
-Route::post('/laporan/{id}/konfirmasi', [SumurController::class, 'konfirmasi'])->name('laporan.konfirmasi');
+Route::post('/sumur/{id}/konfirmasi', [SumurController::class, 'konfirmasi'])->name('sumur.konfirmasi');
 
 Route::get('/lapor', [LaporanController::class, 'create'])->name('lapor.create');
 Route::post('/lapor', [LaporanController::class, 'store'])->name('lapor.store');

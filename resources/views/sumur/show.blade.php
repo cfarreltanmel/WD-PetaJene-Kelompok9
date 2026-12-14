@@ -21,7 +21,7 @@
                 </div>
             @endif
 
-            <form id="form-konfirmasi" method="POST" action="{{ route('laporan.konfirmasi', 1) }}">
+            <form id="form-konfirmasi" method="POST" action="{{ route('sumur.konfirmasi', $sumurId) }}">
                 @csrf
             </form>
         </div>

@@ -16,7 +16,7 @@ class SumurController extends Controller
     }
 
     /**
-     * Record a resident cross-validation confirmation for a report.
+     * Record a resident confirmation for the water source's current status.
      */
     public function konfirmasi(string $id): RedirectResponse
     {
