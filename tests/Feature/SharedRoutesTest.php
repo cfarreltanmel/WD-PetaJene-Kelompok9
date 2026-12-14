@@ -6,13 +6,51 @@ use Tests\TestCase;
 
 class SharedRoutesTest extends TestCase
 {
-    public function test_home_page_renders_successfully(): void
+    public function test_home_page_renders_in_lite_mode_by_default(): void
     {
         $response = $this->get(route('home'));
 
         $response->assertStatus(200);
-        $response->assertSee("Peta Je'ne", false);
-        $response->assertSee('Daftar Sumber Air');
+        $response->assertSee("PETA JE'NE", false);
+        $response->assertSee('Mode aktif: LITE');
+        $response->assertDontSee('Slot Peta Interaktif (Leaflet)');
+    }
+
+    public function test_user_can_switch_between_normal_and_lite_modes(): void
+    {
+        $switchNormal = $this->from(route('home'))
+            ->post(route('mode.update'), ['mode' => 'normal']);
+
+        $switchNormal->assertRedirect(route('home'));
+        $switchNormal->assertSessionHas('app_mode', 'normal');
+        $switchNormal->assertCookie('app_mode', 'normal');
+
+        $normalHome = $this->get(route('home'));
+        $normalHome->assertStatus(200);
+        $normalHome->assertSee('Mode aktif: NORMAL');
+        $normalHome->assertSee('Slot Peta Interaktif (Leaflet)');
+
+        $switchLite = $this->from(route('home'))
+            ->post(route('mode.update'), ['mode' => 'lite']);
+
+        $switchLite->assertRedirect(route('home'));
+        $switchLite->assertSessionHas('app_mode', 'lite');
+        $switchLite->assertCookie('app_mode', 'lite');
+
+        $liteHome = $this->get(route('home'));
+        $liteHome->assertStatus(200);
+        $liteHome->assertSee('Mode aktif: LITE');
+        $liteHome->assertDontSee('Slot Peta Interaktif (Leaflet)');
+    }
+
+    public function test_invalid_mode_falls_back_to_lite(): void
+    {
+        $response = $this->from(route('home'))
+            ->post(route('mode.update'), ['mode' => 'unknown']);
+
+        $response->assertRedirect(route('home'));
+        $response->assertSessionHas('app_mode', 'lite');
+        $response->assertCookie('app_mode', 'lite');
     }
 
     public function test_sumur_detail_page_renders_successfully(): void
@@ -21,6 +59,8 @@ class SharedRoutesTest extends TestCase
 
         $response->assertStatus(200);
         $response->assertSee('Detail Sumur #1');
+        $response->assertSee('Perbarui Status');
+        $response->assertSee('Kirim Laporan');
     }
 
     public function test_lapor_create_page_renders_successfully(): void
@@ -29,6 +69,7 @@ class SharedRoutesTest extends TestCase
 
         $response->assertStatus(200);
         $response->assertSee('Lapor Kondisi Sumber Air');
+        $response->assertSee('Kirim Laporan');
     }
 
     public function test_laporan_konfirmasi_redirects_with_status_flash(): void
