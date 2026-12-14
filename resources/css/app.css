@@ -4,8 +4,8 @@
 @source '../../storage/framework/views/*.php';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+  --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    'Segoe UI Symbol', 'Noto Color Emoji';
 }
 
 /* PETA JE'NE: palet warna. Lite (default) tanpa peta, normal dengan peta. */
@@ -48,48 +48,52 @@
   --bayangan: 0 4px 14px rgb(11 79 122 / 10%);
 }
 
-body {
-  margin: 0;
-  background: var(--warna-latar);
-  color: var(--warna-teks);
-  font-family: system-ui, sans-serif;
+@layer base {
+  body {
+    margin: 0;
+    background: var(--warna-latar);
+    color: var(--warna-teks);
+    font-family: system-ui, sans-serif;
+  }
 }
 
-.kartu {
-  padding: 16px;
-  background: var(--warna-permukaan);
-  border: 1px solid var(--warna-garis);
-  border-radius: var(--radius);
-  box-shadow: var(--bayangan);
+@layer components {
+  .kartu {
+    padding: 16px;
+    background: var(--warna-permukaan);
+    border: 1px solid var(--warna-garis);
+    border-radius: var(--radius);
+    box-shadow: var(--bayangan);
+  }
+
+  .tombol {
+    padding: 14px 20px;
+    background: var(--warna-primer);
+    color: #ffffff;
+    border: 1px solid var(--warna-primer);
+    border-radius: var(--radius);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .tombol-sekunder { background: #ffffff; color: var(--warna-primer); }
+  .tombol-bahaya { background: var(--warna-bahaya); border-color: var(--warna-bahaya); }
+
+  .status-aktif { color: var(--aktif-teks); background: var(--aktif-latar); }
+  .status-keruh { color: var(--keruh-teks); background: var(--keruh-latar); }
+  .status-mengering { color: var(--kering-teks); background: var(--kering-latar); }
+  .data-lama { color: var(--lama-teks); background: var(--lama-latar); }
+
+  .bar-bawah {
+    position: sticky;
+    bottom: 0;
+    display: flex;
+    gap: 12px;
+    padding: 16px 20px calc(24px + env(safe-area-inset-bottom, 0px));
+    background: #ffffff;
+    border-top: 1px solid var(--warna-garis);
+  }
+
+  .bar-bawah > .tombol { flex: 1; }
 }
-
-.tombol {
-  padding: 14px 20px;
-  background: var(--warna-primer);
-  color: #ffffff;
-  border: 1px solid var(--warna-primer);
-  border-radius: var(--radius);
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.tombol-sekunder { background: #ffffff; color: var(--warna-primer); }
-.tombol-bahaya { background: var(--warna-bahaya); border-color: var(--warna-bahaya); }
-
-.status-aktif { color: var(--aktif-teks); background: var(--aktif-latar); }
-.status-keruh { color: var(--keruh-teks); background: var(--keruh-latar); }
-.status-kering { color: var(--kering-teks); background: var(--kering-latar); }
-.data-lama { color: var(--lama-teks); background: var(--lama-latar); }
-
-.bar-bawah {
-  position: sticky;
-  bottom: 0;
-  display: flex;
-  gap: 12px;
-  padding: 16px 20px calc(24px + env(safe-area-inset-bottom, 0px));
-  background: #ffffff;
-  border-top: 1px solid var(--warna-garis);
-}
-
-.bar-bawah > .tombol { flex: 1; }
