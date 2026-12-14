@@ -4,6 +4,96 @@
 @source '../../storage/framework/views/*.php';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+  --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+/* PETA JE'NE: palet warna. Lite (default) tanpa peta, normal dengan peta. */
+:root {
+  --warna-primer: #075985;
+  --warna-latar: #ffffff;
+  --warna-permukaan: #ffffff;
+  --warna-garis: #94a3b8;
+  --warna-teks: #102a3a;
+  --warna-teks-sekunder: #475569;
+  --warna-terpilih: #e0f2fe;
+  --warna-bahaya: #b91c1c;
+
+  --aktif-teks: #166534;
+  --aktif-latar: #dcfce7;
+  --keruh-teks: #9a3412;
+  --keruh-latar: #ffedd5;
+  --kering-teks: #991b1b;
+  --kering-latar: #fee2e2;
+  --lama-teks: #92400e;
+  --lama-latar: #fef3c7;
+
+  --radius: 4px;
+  --bayangan: none;
+}
+
+/* Aktif lewat <html data-mode="normal"> */
+[data-mode="normal"] {
+  --warna-primer: #0369a1;
+  --warna-latar: #f0f9ff;
+  --warna-garis: #dceaf3;
+
+  /* Peta hanya ada di mode normal */
+  --peta-latar: #e8f5e9;
+  --peta-jalan: #ffffff;
+  --peta-sungai: #7dd3fc;
+  --peta-rute: #0369a1;
+  --peta-user: #2563eb;
+  --radius: 14px;
+  --bayangan: 0 4px 14px rgb(11 79 122 / 10%);
+}
+
+@layer base {
+  body {
+    margin: 0;
+    background: var(--warna-latar);
+    color: var(--warna-teks);
+    font-family: system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .kartu {
+    padding: 16px;
+    background: var(--warna-permukaan);
+    border: 1px solid var(--warna-garis);
+    border-radius: var(--radius);
+    box-shadow: var(--bayangan);
+  }
+
+  .tombol {
+    padding: 14px 20px;
+    background: var(--warna-primer);
+    color: #ffffff;
+    border: 1px solid var(--warna-primer);
+    border-radius: var(--radius);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .tombol-sekunder { background: #ffffff; color: var(--warna-primer); }
+  .tombol-bahaya { background: var(--warna-bahaya); border-color: var(--warna-bahaya); }
+
+  .status-aktif { color: var(--aktif-teks); background: var(--aktif-latar); }
+  .status-keruh { color: var(--keruh-teks); background: var(--keruh-latar); }
+  .status-mengering { color: var(--kering-teks); background: var(--kering-latar); }
+  .data-lama { color: var(--lama-teks); background: var(--lama-latar); }
+
+  .bar-bawah {
+    position: sticky;
+    bottom: 0;
+    display: flex;
+    gap: 12px;
+    padding: 16px 20px calc(24px + env(safe-area-inset-bottom, 0px));
+    background: #ffffff;
+    border-top: 1px solid var(--warna-garis);
+  }
+
+  .bar-bawah > .tombol { flex: 1; }
 }
