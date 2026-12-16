@@ -1,0 +1,183 @@
+/* Peta JE'NE - CSS */
+:root {
+    --blue: #0b5a86;
+    --blue-soft: #e6f1fb;
+    --ink: #1f2d3d;
+    --muted: #5b6b7b;
+    --line: #cbd5e1;
+    --r: 10px;
+    --frame-w: 360px;
+    --frame-h: 800px;
+}
+* {
+    box-sizing: border-box;
+}
+html {
+    -webkit-text-size-adjust: 100%;
+}
+body {
+    margin: 0;
+    font:
+        16px/1.45 system-ui,
+        -apple-system,
+        "Segoe UI",
+        Roboto,
+        sans-serif;
+    color: var(--ink);
+    background: #e9eef5;
+}
+
+/* Bingkai standar: HP = penuh layar, desktop = 360x800 di tengah */
+.app {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    background: #fff;
+    overflow: hidden;
+}
+@media (min-width: 481px) {
+    body {
+        padding: 16px 0;
+    }
+    .app {
+        max-width: var(--frame-w);
+        height: min(var(--frame-h), calc(100vh - 32px));
+        height: min(var(--frame-h), calc(100dvh - 32px));
+        margin: 0 auto;
+        border-radius: 20px;
+        box-shadow:
+            0 0 0 1px #d5deea,
+            0 12px 32px rgba(15, 23, 42, 0.12);
+    }
+}
+
+/* Header: putih untuk Lite, biru untuk Normal */
+.top {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    padding-top: max(12px, env(safe-area-inset-top));
+    background: #fff;
+    color: var(--ink);
+    border-bottom: 1px solid var(--line);
+}
+.brand {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+.mode {
+    display: flex;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 8px;
+    background: #e8edf3;
+}
+.mode a {
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #475569;
+}
+.mode .on {
+    background: var(--blue);
+    color: #fff;
+}
+.top--normal {
+    background: var(--blue);
+    color: #fff;
+    border-bottom: 0;
+}
+.top--normal .mode {
+    background: rgba(255, 255, 255, 0.22);
+}
+.top--normal .mode a {
+    color: #fff;
+}
+.top--normal .mode .on {
+    background: #fff;
+    color: var(--blue);
+}
+
+/* Isi halaman: satu-satunya bagian yang bergulir */
+.wrap {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 16px 16px 24px;
+}
+.back {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: var(--blue);
+    font-size: 0.9rem;
+    text-decoration: none;
+}
+.label {
+    display: block;
+    margin: 22px 0 8px;
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+.input {
+    display: block;
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+}
+.input::placeholder {
+    color: #94a3b8;
+}
+.input:focus-visible,
+.btn:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 1px;
+}
+.err {
+    margin: 6px 0 0;
+    color: #b91c1c;
+    font-size: 0.85rem;
+}
+
+/* Bar tombol bawah: menempel di dasar bingkai */
+.bar {
+    flex: none;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    background: #fff;
+    border-top: 1px solid var(--line);
+}
+.btn {
+    display: block;
+    width: 100%;
+    min-height: 50px;
+    padding: 12px;
+    border: 0;
+    border-radius: var(--r);
+    background: var(--blue);
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+.mode a {
+    display: block;
+    text-decoration: none;
+}
+.mode a:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 1px;
+}
