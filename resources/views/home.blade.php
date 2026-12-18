@@ -2,7 +2,7 @@
 
 @section('title', "Beranda — Peta Je'ne")
 
-@if (! $isLiteMode && ! empty($mapPins))
+@if (!$isLiteMode && !empty($mapPins))
     @push('normal_head')
         <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
             integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
@@ -13,7 +13,7 @@
     <div class="space-y-3.5">
         {{-- 1. Hero Banner Card --}}
         <section
-            class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-sky-800 via-sky-700 to-sky-500 p-5 text-white shadow-sm">
+            class="relative overflow-hidden rounded-2xl bg-linear-to-br from-sky-800 via-sky-700 to-sky-500 p-5 text-white shadow-sm">
             <div class="relative z-10">
                 <svg class="h-8 w-8 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path
@@ -51,8 +51,7 @@
                     @endif
 
                     @forelse ($locations as $loc)
-                        <option value="{{ $loc->desa }}"
-                            @selected($selectedDesa === $loc->desa || ($selectedDesa === '' && $locations->count() === 1))>
+                        <option value="{{ $loc->desa }}" @selected($selectedDesa === $loc->desa || ($selectedDesa === '' && $locations->count() === 1))>
                             {{ $loc->desa }}, {{ $loc->kabupaten }}
                         </option>
                     @empty
@@ -84,9 +83,9 @@
         </section>
 
         {{-- 4. Normal Mode Map Slot (omitted completely in Lite Mode) --}}
-        @if (! $isLiteMode)
+        @if (!$isLiteMode)
             <section id="home-map-section" aria-label="Peta sebaran sumber air">
-                @if (! empty($mapPins))
+                @if (!empty($mapPins))
                     <div id="peta-sumur" style="height: 220px;"
                         class="w-full overflow-hidden rounded-xl border border-slate-200 bg-emerald-50"></div>
                 @else
@@ -110,7 +109,7 @@
                 @class([
                     'inline-flex min-h-9 items-center rounded-full border px-4 py-1.5 text-xs font-bold transition-colors',
                     'border-sky-800 bg-sky-800 text-white' => $isAllActive,
-                    'border-sky-800 bg-white text-sky-900 hover:bg-sky-50' => ! $isAllActive,
+                    'border-sky-800 bg-white text-sky-900 hover:bg-sky-50' => !$isAllActive,
                 ])>
                 Semua
             </a>
@@ -119,7 +118,7 @@
                 @class([
                     'inline-flex min-h-9 items-center rounded-full border px-4 py-1.5 text-xs font-bold transition-colors',
                     'border-sky-800 bg-sky-800 text-white' => $isAktifActive,
-                    'border-sky-800 bg-white text-sky-900 hover:bg-sky-50' => ! $isAktifActive,
+                    'border-sky-800 bg-white text-sky-900 hover:bg-sky-50' => !$isAktifActive,
                 ])>
                 Aktif
             </a>
@@ -128,7 +127,7 @@
                 @class([
                     'inline-flex min-h-9 items-center rounded-full border px-4 py-1.5 text-xs font-bold transition-colors',
                     'border-sky-800 bg-sky-800 text-white' => $isNearestActive,
-                    'border-sky-800 bg-white text-sky-900 hover:bg-sky-50' => ! $isNearestActive,
+                    'border-sky-800 bg-white text-sky-900 hover:bg-sky-50' => !$isNearestActive,
                 ])>
                 Terdekat
             </a>
@@ -193,7 +192,8 @@
             @empty
                 <div class="kartu text-center">
                     <p class="text-sm font-bold text-slate-900">Tidak ada sumber air untuk filter ini.</p>
-                    <p class="mt-1 text-xs text-slate-600">Coba tampilkan semua sumber air untuk melihat kondisi lainnya.</p>
+                    <p class="mt-1 text-xs text-slate-600">Coba tampilkan semua sumber air untuk melihat kondisi lainnya.
+                    </p>
                     <a href="{{ route('home', ['desa' => $selectedDesa ?: null]) }}"
                         class="mt-3 inline-flex min-h-10 items-center justify-center rounded-lg bg-sky-800 px-4 py-2 text-xs font-bold text-white hover:bg-sky-900">
                         Tampilkan Semua
@@ -211,12 +211,12 @@
     </a>
 @endsection
 
-@if (! $isLiteMode && ! empty($mapPins))
+@if (!$isLiteMode && !empty($mapPins))
     @push('normal_scripts')
         <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
             integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
         <script>
-            (function () {
+            (function() {
                 const pins = @json($mapPins);
                 if (!pins.length || typeof L === 'undefined') {
                     return;
@@ -255,7 +255,9 @@
                 });
 
                 if (bounds.length > 1) {
-                    map.fitBounds(bounds, { padding: [24, 24] });
+                    map.fitBounds(bounds, {
+                        padding: [24, 24]
+                    });
                 }
             })();
         </script>
