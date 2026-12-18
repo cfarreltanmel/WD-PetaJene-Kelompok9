@@ -15,9 +15,3 @@ Route::post('/sumur/{id}/konfirmasi', [SumurController::class, 'konfirmasi'])->n
 Route::get('/lapor', [LaporanController::class, 'create'])->name('lapor.create');
 Route::post('/lapor', [LaporanController::class, 'store'])->name('lapor.store');
 
-Route::get('/lapor', function () {
-    return view('lapor.create', [
-        'sources'  => \App\Models\WaterSource::orderBy('name')->get(['id', 'name', 'dusun']),
-        'selected' => (int) request('sumber'),
-    ]);
-})->name('lapor.create');
