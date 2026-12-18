@@ -2,19 +2,34 @@
 
 namespace Tests\Feature;
 
+use App\Models\WaterSource;
+use Database\Seeders\WaterSourceSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class SharedRoutesTest extends TestCase
 {
-    public function test_home_page_renders_in_lite_mode_by_default(): void
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->seed(WaterSourceSeeder::class);
+    }
+
+    public function test_home_page_renders_wireframe_in_lite_mode_by_default(): void
     {
         $response = $this->get(route('home'));
 
         $response->assertStatus(200);
         $response->assertSee('<html lang="id" data-mode="lite">', false);
         $response->assertSee("PETA JE'NE", false);
-        $response->assertSee('Mode aktif: LITE');
-        $response->assertDontSee('Slot Peta Interaktif (Leaflet)');
+        $response->assertSee('Cek air sebelum berangkat');
+        $response->assertSee('Mata Air A');
+        $response->assertSee('Sumur D');
+        $response->assertSee('Sumur B');
+        $response->assertDontSee('id="home-map-section"', false);
+        $response->assertDontSee('unpkg.com/leaflet', false);
     }
 
     public function test_user_can_switch_between_normal_and_lite_modes(): void
@@ -29,8 +44,18 @@ class SharedRoutesTest extends TestCase
         $normalHome = $this->get(route('home'));
         $normalHome->assertStatus(200);
         $normalHome->assertSee('<html lang="id" data-mode="normal">', false);
-        $normalHome->assertSee('Mode aktif: NORMAL');
-        $normalHome->assertSee('Slot Peta Interaktif (Leaflet)');
+        $normalHome->assertSee('id="home-map-section"', false);
+
+        // When a source has coordinates in Normal Mode, Leaflet assets load.
+        WaterSource::where('name', 'Mata Air A')->update([
+            'latitude' => -4.961234,
+            'longitude' => 119.551234,
+        ]);
+
+        $normalWithMap = $this->get(route('home'));
+        $normalWithMap->assertStatus(200);
+        $normalWithMap->assertSee('unpkg.com/leaflet', false);
+        $normalWithMap->assertSee('id="peta-sumur"', false);
 
         $switchLite = $this->from(route('home'))
             ->post(route('mode.update'), ['mode' => 'lite']);
@@ -41,8 +66,22 @@ class SharedRoutesTest extends TestCase
 
         $liteHome = $this->get(route('home'));
         $liteHome->assertStatus(200);
-        $liteHome->assertSee('Mode aktif: LITE');
-        $liteHome->assertDontSee('Slot Peta Interaktif (Leaflet)');
+        $liteHome->assertDontSee('id="home-map-section"', false);
+        $liteHome->assertDontSee('unpkg.com/leaflet', false);
+    }
+
+    public function test_home_filters_by_aktif_status_and_sorts_by_nearest(): void
+    {
+        $filtered = $this->get(route('home', ['status' => 'aktif']));
+        $filtered->assertStatus(200);
+        $filtered->assertSee('Mata Air A');
+        $filtered->assertSee('Sumur D');
+        $filtered->assertDontSee('Sumur B');
+        $filtered->assertDontSee('Sungai C');
+
+        $sorted = $this->get(route('home', ['sort' => 'nearest']));
+        $sorted->assertStatus(200);
+        $sorted->assertSeeInOrder(['Mata Air A', 'Sumur B', 'Sungai C', 'Sumur D', 'Belik E']);
     }
 
     public function test_invalid_mode_falls_back_to_lite(): void
