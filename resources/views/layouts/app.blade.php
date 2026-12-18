@@ -29,9 +29,9 @@
         Lewati ke konten utama
     </a>
 
-    <div class="mx-auto flex min-h-screen w-full max-w-md flex-col bg-slate-50 shadow-sm">
-        <header class="sticky top-0 z-40 bg-sky-800 text-white">
-            <div class="flex items-center justify-between gap-3 px-4 py-3">
+    <div class="flex min-h-screen w-full flex-col bg-slate-50">
+        <header class="sticky top-0 z-40 w-full bg-sky-800 text-white shadow-xs">
+            <div class="mx-auto flex w-full @yield('container_class', 'max-w-2xl') items-center justify-between gap-3 px-4 py-3 sm:px-6">
                 <a href="{{ route('home') }}"
                     class="text-base font-extrabold tracking-wide uppercase text-white focus:outline-none focus:ring-2 focus:ring-white rounded-sm">
                     PETA JE'NE
@@ -64,7 +64,7 @@
             </div>
         </header>
 
-        <main id="main-content" class="flex-1 w-full @yield('main_class', 'px-4 py-4')">
+        <main id="main-content" class="mx-auto w-full flex-1 @yield('container_class', 'max-w-2xl') @yield('main_class', 'px-4 py-4 sm:px-6 sm:py-6')">
             @if (session('status'))
                 <div role="status"
                     class="mb-4 rounded-xl border border-emerald-700 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-950">
@@ -83,8 +83,10 @@
         </main>
 
         @hasSection('bottom_bar')
-            <div class="sticky bottom-0 z-30 border-t border-slate-200 bg-white px-4 py-3">
-                @yield('bottom_bar')
+            <div class="sticky bottom-0 z-30 w-full border-t border-slate-200 bg-white">
+                <div class="mx-auto w-full @yield('container_class', 'max-w-2xl') px-4 py-3 sm:px-6">
+                    @yield('bottom_bar')
+                </div>
             </div>
         @endif
     </div>
