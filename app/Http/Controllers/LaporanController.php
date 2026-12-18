@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\WaterSource;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -11,9 +12,12 @@ class LaporanController extends Controller
     /**
      * Show the quick water condition report form.
      */
-    public function create(): View
+    public function create(Request $request): View
     {
-        return view('laporan.create');
+        return view('laporan.create', [
+            'sources'  => WaterSource::orderBy('name')->get(['id', 'name', 'dusun']),
+            'selected' => (int) $request->query('sumber'),
+        ]);
     }
 
     /**
