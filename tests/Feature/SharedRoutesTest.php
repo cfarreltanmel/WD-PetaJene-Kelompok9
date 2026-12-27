@@ -122,11 +122,16 @@ class SharedRoutesTest extends TestCase
         $response->assertSessionHas('status');
     }
 
-    public function test_lapor_store_redirects_home_with_status_flash(): void
+    public function test_lapor_store_redirects_to_detail_with_status_flash(): void
     {
-        $response = $this->post(route('lapor.store'));
+        $source = \App\Models\WaterSource::firstOrFail();
 
-        $response->assertRedirect(route('home'));
+        $response = $this->post(route('lapor.store'), [
+            'water_source_id' => $source->id,
+            'status'          => 'aktif',
+        ]);
+
+        $response->assertRedirectContains(route('sumur.show', $source->id));
         $response->assertSessionHas('status');
     }
 }
