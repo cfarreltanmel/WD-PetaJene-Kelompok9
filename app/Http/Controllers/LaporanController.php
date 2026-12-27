@@ -70,7 +70,7 @@ class LaporanController extends Controller
                 $source->reports()->create([
                     'status'          => $data['status'],
                     'note'            => $data['note'] ?? null,
-                    'reporter_name'   => $data['reporter_name'] ?: 'Warga',
+                    'reporter_name'   => ($data['reporter_name'] ?? null) ?: 'Warga',
                     'photo_id'        => $photo?->id,
                     'edit_token_hash' => Hash::make($plainToken),
                     'edit_expires_at' => now()->addMinutes(30),
