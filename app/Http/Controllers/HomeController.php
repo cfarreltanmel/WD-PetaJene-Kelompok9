@@ -95,7 +95,7 @@ class HomeController extends Controller
                     ? '± ' . number_format($source->distance_m / 1000, 1, ',', '.') . ' km'
                     : '± ' . $source->distance_m . ' m';
 
-                $updatedAt = $source->status_updated_at ?? $source->updated_at ?? now();
+                $updatedAt = $source->status_updated_at;
 
                 return [
                     'id' => $source->id,
@@ -109,8 +109,8 @@ class HomeController extends Controller
                     'status' => $source->status,
                     'status_label' => ucfirst($source->status),
                     'bucket' => $bucket,
-                    'is_stale' => $updatedAt->lt(now()->subHours(24)),
-                    'relative_time' => $updatedAt->locale('id')->diffForHumans(),
+                    'is_stale' => $updatedAt ? $updatedAt->lt(now()->subHours(24)) : true,
+                    'relative_time' => $updatedAt ? $updatedAt->locale('id')->diffForHumans() : null,
                     'latitude' => $source->latitude,
                     'longitude' => $source->longitude,
                 ];
