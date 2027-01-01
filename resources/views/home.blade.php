@@ -184,7 +184,7 @@
 
                     <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
                         <div class="flex flex-wrap items-center gap-1.5">
-                            <span>Update {{ $item['relative_time'] }}</span>
+                            <span>{{ $item['relative_time'] ? 'Update ' . $item['relative_time'] : 'Belum diperbarui' }}</span>
                             @if ($item['is_stale'])
                                 <span class="data-lama rounded px-1.5 py-0.5 text-xs font-bold">
                                     Data lama
