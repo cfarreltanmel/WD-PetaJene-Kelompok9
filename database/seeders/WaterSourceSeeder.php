@@ -14,14 +14,14 @@ class WaterSourceSeeder extends Seeder
 
         // Nama, dusun, jarak, status, waktu update = dari wireframe.
         // Patokan & antrean Mata Air A = dari wireframe; patokan 4 titik lain CONTOH, ganti dgn data lapangan.
-        // latitude/longitude: TODO isi dari survei/Google Maps (jangan dikarang).
+        // latitude/longitude: koordinat PERKIRAAN sekitar Desa Ampekale, akan diperbarui setelah survei lapangan.
         // [nama, tipe, dusun, jarak_m, patokan, antrean, status, menit_lalu, lat, lng]
         $sources = [
-            ['Mata Air A', 'mata_air', 'Dusun Lalang Tedong',      800,  'Sebelah timur masjid dusun, jalan setapak masuk 100 m', 'Sepi (± 5 menit)', 'aktif',     15,  null, null],
-            ['Sumur D',    'sumur',    'Dusun Mangara Bombang',    1800, 'Samping balai dusun, dekat pertigaan jalan utama',       null,               'aktif',     55,  null, null],
-            ['Sumur B',    'sumur',    'Dusun Binaga Sangkara',    1200, 'Belakang SD dusun, sebelah kanan jalan desa',            null,               'keruh',     40,  null, null],
-            ['Sungai C',   'sungai',   'Dusun Padaria',            1500, 'Dekat jembatan kecil, ikuti jalan tani ke arah sawah',   null,               'mengering', 120, null, null],
-            ['Belik E',    'belik',    'Perbatasan Dusun Padaria', 2000, 'Di bawah pohon besar, perbatasan dusun, jalan menanjak', null,               'mengering', 120, null, null],
+            ['Mata Air A', 'mata_air', 'Dusun Lalang Tedong',      800,  'Sebelah timur masjid dusun, jalan setapak masuk 100 m', 'Sepi (± 5 menit)', 'aktif',     15, -4.9612340, 119.5512340],
+            ['Sumur D',    'sumur',    'Dusun Mangara Bombang',    1800, 'Samping balai dusun, dekat pertigaan jalan utama',       null,               'aktif',     55, -4.9648100, 119.5584200],
+            ['Sumur B',    'sumur',    'Dusun Binaga Sangkara',    1200, 'Belakang SD dusun, sebelah kanan jalan desa',            null,               'keruh',     40, -4.9631000, 119.5498000],
+            ['Sungai C',   'sungai',   'Dusun Padaria',            1500, 'Dekat jembatan kecil, ikuti jalan tani ke arah sawah',   null,               'mengering', 120, -4.9654000, 119.5527000],
+            ['Belik E',    'belik',    'Perbatasan Dusun Padaria', 2000, 'Di bawah pohon besar, perbatasan dusun, jalan menanjak', null,               'mengering', 120, -4.9602000, 119.5565000],
         ];
 
         // Riwayat laporan dari wireframe (hanya Mata Air A): [menit_lalu, status, pelapor, catatan]

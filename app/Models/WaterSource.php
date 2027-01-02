@@ -46,8 +46,14 @@ class WaterSource extends Model
     public function getConfirmationsCountAttribute(): int
     {
         return $this->reports()
+            ->where('is_hidden', false)
             ->where('status', $this->status)
             ->where('created_at', '>=', now()->subDay())
             ->count();
+    }
+
+    public function getIsStaleAttribute(): bool
+    {
+        return ! $this->status_updated_at || $this->status_updated_at->lt(now()->subHours(24));
     }
 }
