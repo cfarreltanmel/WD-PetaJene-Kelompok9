@@ -93,7 +93,7 @@
             <section id="home-map-section" aria-label="Peta sebaran sumber air">
                 @if (!empty($mapPins))
                     <div id="peta-sumur"
-                        class="h-56 w-full overflow-hidden rounded-xl border border-slate-200 bg-emerald-50 md:h-72"></div>
+                        class="relative z-0 h-56 w-full overflow-hidden rounded-xl border border-slate-200 bg-emerald-50 md:h-72"></div>
                 @else
                     <div
                         class="rounded-xl border border-dashed border-sky-700 bg-sky-50 px-4 py-3 text-xs font-semibold text-sky-900">
