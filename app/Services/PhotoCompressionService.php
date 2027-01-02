@@ -11,20 +11,29 @@ use RuntimeException;
 class PhotoCompressionService
 {
     private const ALLOWED = ['image/jpeg', 'image/png', 'image/webp'];
+    private const MAX_SIDE = 1200;          // sisi terpanjang segera setelah decode
     private const WIDTHS = [800, 640, 480];
     private const QUALITIES = [80, 65, 50, 35];
     private const THUMB_WIDTH = 300;
     private const TARGET_KB = 50;
+    private const MEMORY_CEILING = 512 * 1024 * 1024;
 
     public function compressAndStore(UploadedFile $file): Photo
     {
-        $info = @getimagesize($file->getRealPath());
+        $path = $file->getRealPath();
+        $info = @getimagesize($path);
         if ($info === false || ! in_array($info['mime'], self::ALLOWED, true)) {
             throw new RuntimeException('File harus berupa gambar JPEG, PNG, atau WebP yang valid.');
         }
 
-        $image = $this->load($file->getRealPath(), $info['mime']);
-        $image = $this->fixOrientation($image, $file->getRealPath(), $info['mime']);
+        $this->ensureMemory((int) $info[0], (int) $info[1]);
+
+        // Decode, kecilkan dulu, lalu lepas gambar resolusi penuh sebelum proses lain
+        $decoded = $this->load($path, $info['mime']);
+        $image = $this->scaleToMaxSide($decoded, self::MAX_SIDE);
+        unset($decoded);
+
+        $image = $this->fixOrientation($image, $path, $info['mime']);
         $image = $this->flattenOnWhite($image);
 
         $webp = $this->supportsWebp();
@@ -39,9 +48,11 @@ class PhotoCompressionService
                     break 2;
                 }
             }
+            unset($scaled);
         }
 
         $thumb = $this->encode($this->scaleTo($image, self::THUMB_WIDTH), $webp, 60);
+        unset($image);
 
         $id = (string) Str::uuid();
         $ext = $webp ? 'webp' : 'jpg';
@@ -70,6 +81,48 @@ class PhotoCompressionService
         $photo->delete();
     }
 
+    /**
+     * GD men-decode foto penuh (4 byte per piksel). Pastikan memori cukup,
+     * naikkan batas seperlunya (maks 512 MB), atau tolak dengan pesan jelas.
+     */
+    private function ensureMemory(int $width, int $height): void
+    {
+        $limit = $this->memoryLimitBytes();
+        if ($limit === -1) {
+            return;
+        }
+
+        $required = memory_get_usage(true) + (int) ($width * $height * 4 * 1.3) + 24 * 1024 * 1024;
+        if ($required <= $limit) {
+            return;
+        }
+
+        if ($required <= self::MEMORY_CEILING) {
+            ini_set('memory_limit', (string) $required);
+
+            return;
+        }
+
+        throw new RuntimeException('Resolusi foto terlalu besar. Kurangi resolusi kamera atau pilih foto lain.');
+    }
+
+    private function memoryLimitBytes(): int
+    {
+        $value = trim((string) ini_get('memory_limit'));
+        if ($value === '' || $value === '-1') {
+            return -1;
+        }
+
+        $number = (int) $value;
+
+        return match (strtolower(substr($value, -1))) {
+            'g' => $number * 1024 ** 3,
+            'm' => $number * 1024 ** 2,
+            'k' => $number * 1024,
+            default => $number,
+        };
+    }
+
     private function load(string $path, string $mime): \GdImage
     {
         $image = match ($mime) {
@@ -83,6 +136,21 @@ class PhotoCompressionService
         }
 
         return $image;
+    }
+
+    private function scaleToMaxSide(\GdImage $image, int $maxSide): \GdImage
+    {
+        $w = imagesx($image);
+        $h = imagesy($image);
+        $longest = max($w, $h);
+
+        if ($longest <= $maxSide) {
+            return $image;
+        }
+
+        $ratio = $maxSide / $longest;
+
+        return imagescale($image, (int) round($w * $ratio), (int) round($h * $ratio)) ?: $image;
     }
 
     private function fixOrientation(\GdImage $image, string $path, string $mime): \GdImage
