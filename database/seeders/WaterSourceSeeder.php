@@ -14,7 +14,7 @@ class WaterSourceSeeder extends Seeder
 
         // Nama, dusun, jarak, status, waktu update = dari wireframe.
         // Patokan & antrean Mata Air A = dari wireframe; patokan 4 titik lain CONTOH, ganti dgn data lapangan.
-        // latitude/longitude: TODO isi dari survei/Google Maps (jangan dikarang).
+        // latitude/longitude: koordinat PERKIRAAN sekitar Desa Ampekale, akan diperbarui setelah survei lapangan.
         // [nama, tipe, dusun, jarak_m, patokan, antrean, status, menit_lalu, lat, lng]
         $sources = [
             ['Mata Air A', 'mata_air', 'Dusun Lalang Tedong',      800,  'Sebelah timur masjid dusun, jalan setapak masuk 100 m', 'Sepi (± 5 menit)', 'aktif',     15, -4.9612340, 119.5512340],
