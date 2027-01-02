@@ -67,19 +67,19 @@
 
                 {{-- 3. Summary Counters (3 Wireframe Buckets) --}}
                 <section aria-label="Ringkasan kondisi sumber air" class="grid flex-1 grid-cols-3 gap-2.5">
-                    <a href="{{ route('home', ['desa' => $selectedDesa ?: null, 'status' => 'aktif', 'sort' => $activeSort]) }}"
+                    <a href="{{ route('home', ['desa' => $selectedDesa ?: null, 'status' => $activeStatus === 'aktif' ? 'all' : 'aktif', 'sort' => $activeSort]) }}"
                         class="status-aktif flex flex-col justify-center rounded-xl px-3 py-2.5 transition-opacity hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-emerald-700">
                         <span class="text-xl font-extrabold leading-none md:text-2xl">{{ $summary['aktif'] }}</span>
                         <span class="mt-1 text-xs font-bold">Aktif</span>
                     </a>
 
-                    <a href="{{ route('home', ['desa' => $selectedDesa ?: null, 'status' => 'keruh', 'sort' => $activeSort]) }}"
+                    <a href="{{ route('home', ['desa' => $selectedDesa ?: null, 'status' => $activeStatus === 'keruh' ? 'all' : 'keruh', 'sort' => $activeSort]) }}"
                         class="status-keruh flex flex-col justify-center rounded-xl px-3 py-2.5 transition-opacity hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-amber-700">
                         <span class="text-xl font-extrabold leading-none md:text-2xl">{{ $summary['keruh'] }}</span>
                         <span class="mt-1 text-xs font-bold">Keruh</span>
                     </a>
 
-                    <a href="{{ route('home', ['desa' => $selectedDesa ?: null, 'status' => 'mengering', 'sort' => $activeSort]) }}"
+                    <a href="{{ route('home', ['desa' => $selectedDesa ?: null, 'status' => $activeStatus === 'mengering' ? 'all' : 'mengering', 'sort' => $activeSort]) }}"
                         class="status-mengering flex flex-col justify-center rounded-xl px-3 py-2.5 transition-opacity hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-red-700">
                         <span class="text-xl font-extrabold leading-none md:text-2xl">{{ $summary['mengering'] }}</span>
                         <span class="mt-1 text-xs font-bold">Mengering</span>
@@ -120,7 +120,7 @@
                 Semua
             </a>
 
-            <a href="{{ route('home', ['desa' => $selectedDesa ?: null, 'status' => 'aktif', 'sort' => $activeSort]) }}"
+            <a href="{{ route('home', ['desa' => $selectedDesa ?: null, 'status' => $isAktifActive ? 'all' : 'aktif', 'sort' => $activeSort]) }}"
                 @class([
                     'inline-flex min-h-9 items-center rounded-full border px-4 py-1.5 text-xs font-bold transition-colors',
                     'border-sky-800 bg-sky-800 text-white' => $isAktifActive,
