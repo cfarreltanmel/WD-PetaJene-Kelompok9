@@ -102,7 +102,7 @@
 
                             {{-- Container Leaflet --}}
                             <div id="peta-detail"
-                                class="h-64 w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-100 md:h-80">
+                                class="relative z-0 isolate h-64 w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-100 md:h-80">
                             </div>
 
                             {{-- Link Google Maps --}}
