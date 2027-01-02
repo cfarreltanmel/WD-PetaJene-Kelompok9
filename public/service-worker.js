@@ -1,6 +1,6 @@
-// Peta JE'NE service worker v3
+// Peta JE'NE service worker v4
 // Aturan: offline atau server lambat => tampilkan versi LITE yang tersimpan.
-const VERSION = 'v3';
+const VERSION = 'v4';
 const PAGES = 'jene-lite-' + VERSION; // hanya halaman mode Lite
 const ASSETS = 'jene-assets-' + VERSION; // CSS/JS/ikon (nama file build berhash)
 const OFFLINE_URL = '/offline.html';
@@ -8,6 +8,7 @@ const SLOW_MS = 3000; // sejalan dengan target muat < 3 detik
 const NO_CACHE_PREFIXES = ['/lapor', '/mode', '/api', '/storage'];
 const ASSET_PREFIXES = ['/build/', '/icons/'];
 const ASSET_FILES = ['/manifest.json'];
+const KONFIRMASI = /^\/sumur\/\d+\/konfirmasi\/?$/;
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
@@ -36,11 +37,26 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== location.origin) return; // server Vite dev tidak ikut
 
-  // Ganti mode / kirim laporan saat offline: jangan tampilkan halaman error browser
+  // Aksi POST (ganti mode, kirim laporan, konfirmasi): jangan tampilkan halaman error browser.
+  // - Offline: kembali ke halaman asal (salinan Lite tersimpan).
+  // - 419 (token CSRF di halaman tersimpan sudah kedaluwarsa): muat ulang halaman agar tokennya segar.
   if (req.mode === 'navigate' && req.method === 'POST') {
-    if (url.pathname === '/mode' || url.pathname.startsWith('/lapor')) {
-      const back = url.pathname === '/mode' ? '/' : '/lapor';
-      event.respondWith(fetch(req).catch(() => Response.redirect(back, 303)));
+    const isMode = url.pathname === '/mode';
+    const isKonfirmasi = KONFIRMASI.test(url.pathname);
+    const isLapor = url.pathname.startsWith('/lapor');
+
+    if (isMode || isKonfirmasi || isLapor) {
+      const back = isMode
+        ? (refPath(req) || '/')
+        : isKonfirmasi
+          ? url.pathname.replace(/\/konfirmasi\/?$/, '')
+          : '/lapor';
+
+      event.respondWith(
+        fetch(req)
+          .then((res) => (res.status === 419 ? Response.redirect(back, 303) : res))
+          .catch(() => Response.redirect(back, 303))
+      );
     }
     return;
   }
@@ -59,6 +75,15 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(cacheFirst(event, req));
   }
 });
+
+function refPath(req) {
+  try {
+    const r = new URL(req.referrer);
+    return r.origin === location.origin ? r.pathname : null;
+  } catch (_) {
+    return null;
+  }
+}
 
 async function cacheFirst(event, req) {
   const cache = await caches.open(ASSETS);
@@ -133,7 +158,7 @@ async function withBanner(res, kind) {
     : 'sebelumnya';
 
   const text = {
-    offline: 'Anda sedang offline. Menampilkan versi Lite dengan data tersimpan pada ' + when + '. Status air mungkin sudah berubah.',
+    offline: 'Anda sedang offline. Menampilkan versi Lite dengan data tersimpan pada ' + when + '. Status air mungkin sudah berubah. Tombol aksi (konfirmasi, lapor) baru berfungsi saat ada sinyal.',
     slow: 'Sinyal lemah. Menampilkan versi Lite dengan data tersimpan pada ' + when + '. Data terbaru dimuat di latar belakang.',
     notsaved: 'Halaman ini belum tersimpan untuk offline. Menampilkan Beranda Lite dengan data tersimpan pada ' + when + '.',
     lapor: 'Form lapor butuh sinyal. Menampilkan Beranda Lite dengan data tersimpan pada ' + when + '. Kirim laporan saat sinyal sudah ada.',
