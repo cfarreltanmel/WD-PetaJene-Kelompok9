@@ -80,12 +80,3 @@
         {{ $current ? 'Perbarui Status' : 'Kirim Laporan' }}
     </button>
 @endsection
-
-@push('scripts')
-    <script>
-        // Daftarkan service worker (sebaiknya nanti dipindah ke layout oleh pemilik layout)
-        if ('serviceWorker' in navigator) {
-            addEventListener('load', function () { navigator.serviceWorker.register('/service-worker.js'); });
-        }
-    </script>
-@endpush
