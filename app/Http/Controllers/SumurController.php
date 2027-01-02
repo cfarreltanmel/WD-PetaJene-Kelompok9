@@ -53,7 +53,7 @@ class SumurController extends Controller
             'distance_text'       => $distanceText,
             'status'              => $waterSource->status,
             'headline'            => $headlines[$waterSource->status] ?? 'Status belum diketahui',
-            'relative_time'       => $waterSource->status_updated_at?->diffForHumans() ?? 'Belum diperbarui',
+            'relative_time'       => $waterSource->status_updated_at?->locale('id')->diffForHumans(),
             'confirmations_count' => $waterSource->confirmations_count,
             'is_stale'            => $waterSource->status_updated_at
                 ? $waterSource->status_updated_at->lt(now()->subHours(24))
@@ -61,6 +61,8 @@ class SumurController extends Controller
             'clarity_label'       => $waterSource->clarity_label,
             'queue_info'          => $waterSource->queue_info ?? '-',
             'landmark'            => $waterSource->landmark,
+            'latitude'            => $waterSource->latitude,
+            'longitude'           => $waterSource->longitude,
         ];
 
         return view('sumur.show', [

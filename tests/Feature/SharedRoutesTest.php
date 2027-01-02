@@ -101,7 +101,7 @@ class SharedRoutesTest extends TestCase
         $response->assertStatus(200);
         $response->assertSee('Detail Sumur #1');
         $response->assertSee('Perbarui Status');
-        $response->assertSee('Kirim Laporan');
+        $response->assertSee('Konfirmasi Kondisi');
     }
 
     public function test_lapor_create_page_renders_successfully(): void

@@ -12,6 +12,10 @@
         <link rel="manifest" href="{{ asset('manifest.json') }}">
     @endif
 
+    @if (file_exists(public_path('icons/apple-touch-icon.png')))
+        <link rel="apple-touch-icon" href="{{ asset('icons/apple-touch-icon.png') }}">
+    @endif
+
     @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     @endif
@@ -95,6 +99,16 @@
 
     @if (! $isLiteMode)
         @stack('normal_scripts')
+    @endif
+
+    @if (file_exists(public_path('service-worker.js')))
+        <script>
+            if ('serviceWorker' in navigator) {
+                window.addEventListener('load', function () {
+                    navigator.serviceWorker.register('/service-worker.js');
+                });
+            }
+        </script>
     @endif
 </body>
 
